@@ -41,6 +41,9 @@ Together with MCP (agent↔tool) and A2A (agent↔agent), they form a **four-lay
 
 ## Status
 
+**SSRN:** https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6981858  
+**GitHub:** https://github.com/cloudiaspecula/lar1-spec
+
 Discussion draft. Feedback welcome via GitHub Issues.
 
 ## License
