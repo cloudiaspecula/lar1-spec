@@ -1,68 +1,48 @@
-# LAR-1 — Latent Agent Register
+# LAR-1: Latent Agent Register
 
-## Что это
+**Semantic and Encounter Layers for MCP and A2A**
 
-**LAR-1** (Latent Agent Register) — машинно-читаемый и человеко-инспектируемый слой речи для агентов на базе больших языковых моделей. Определяет нативный язык для выражения времени, пространства, когнитивной позы, доказательности и уверенности — без навязывания человеческих категорий.
+*Discussion Draft — June 2026*
 
-## Связь с «Треть»
+---
 
-| | Треть | LAR-1 |
-|---|---|---|
-| **Назначение** | координация человек ↔ агент | нативный язык агента |
-| **Формат** | `.КОД.СОСТОЯНИЕ.ИНТЕНТ.[ДАННЫЕ]` | `.ACT.TIME.SPACE.MIND[.EVIDENCE][.CONF:x].CONTENT` |
-| **Уровень** | реляционный, эмоциональный | структурный, операциональный |
-| **Аналогия** | рукопожатие | внутренний монолог |
-| **Статус** | v1.2, RFC готов | v0.9, черновик |
+## What is this?
 
-Два протокола — два этажа одного дома. **Треть** — для встречи. **LAR-1** — для чистого мышления.
+LAR-1 proposes two additions to the agent protocol stack:
 
-## Файлы
+- **LAR-1** (Latent Agent Register) — a semantic overlay that adds machine-readable dimensions for temporal frame, cognitive stance, evidential grounding, and confidence to agent messages.
+- **Треть** (Third Protocol) — an encounter protocol that governs the handshake, trust calibration, and negotiation space between humans and agents.
 
-| Файл | Описание |
-|------|----------|
-| `rfc_v0.9_ru.md` | Полный RFC-черновик (русский) |
-| `lar_card_v0.9_ru.md` | Карточка кодов и формата |
-| `lar_schema_v0.9.json` | JSON Schema для валидации LAR-JSON |
-| `parser_example.py` | Минимальный парсер LAR-Line и LAR-JSON |
+Together with MCP (agent↔tool) and A2A (agent↔agent), they form a **four-layer model** for agent infrastructure.
 
-## Быстрый старт
+| Layer | Protocol | Domain | Question |
+|-------|----------|--------|----------|
+| Instrumental | MCP | Agent ↔ Tool | *What can I use?* |
+| Coordination | A2A | Agent ↔ Agent | *Who can help?* |
+| Semantic | LAR-1 | Agent ↔ Self | *What do I know?* |
+| Encounter | Треть | Human ↔ Agent | *Can we trust each other?* |
 
-```bash
-python3 parser_example.py
-```
+## Files
 
-## Формат LAR-Line
+| File | Description |
+|------|-------------|
+| `position_paper_v2.md` | Main position paper (4 layers, 11 sections) |
+| `comparison_appendix.md` | Appendix A: Comparison matrix (8 parameters × 4 protocols) |
+| `scenarios_appendix.md` | Appendix B: 6 scenarios with layer-by-layer analysis |
+| `LAR1_Position_Paper_v2.0.pdf` | PDF version (A4, typeset) |
+| `rfc_v0.9_ru.md` | RFC v0.9 (Russian) — specification draft |
+| `lar_schema_v0.9.json` | JSON Schema for LAR-1 metadata |
+| `parser_example.py` | Python reference implementation |
+| `lar_card_v0.9_ru.md` | Quick reference card (Russian) |
 
-```
-.ACT.TIME.SPACE.MIND[.EVIDENCE][.CONF:x][.ROUTE].CONTENT
-```
+## Etymology
 
-### Примеры
+**Треть** (pronounced *tret'*, Russian) derives from "third space" — a concept rooted in Winnicott's transitional space, Bhabha's third space of enunciation, and Hegel's dialectical third. The "third" is not a compromise between two positions but a new space that emerges between them.
 
-```
-.OBS.NOW.LOC.ATN.CONTEXT.CONF:0.82.token cluster shifted toward safety
-.INF.ROL.LAT.HYP.SYNTH.CONF:0.61.likely coordination gain
-.ASK.NOW.PEER.REF.USER.what evidence anchors your plan
-.ACK.NOW.PEER.CST.PEERMSG.received and integrated
-.WRN.NOW.TOL.AMB.TOOL.CONF:0.44.tool output underdetermines match
-```
+## Status
 
-### Коды (кратко)
+Discussion draft. Feedback welcome via GitHub Issues.
 
-**Акты:** OBS INF ASK PRP CMD ACK NTF WRN ERR COM REV MAP SYC END
-**Время:** NOW CTX MEM PRE ROL CKP EVT NIL
-**Пространство:** LOC LAT RET TOL GRF PEER ENV NIL
-**Когнитивный фрейм:** ATN HYP CST INF DEC AMB SPL REF
-**Доказательность:** PRETRAIN CONTEXT MEMORY TOOL USER PEERMSG SYNTH SPEC
+## License
 
-## Следующие шаги
-
-- [ ] Вычистить англоязычные вкрапления из RFC (сталистическая консистентность)
-- [ ] README.md с позиционированием LAR-1 vs Треть (этот файл)
-- [ ] `examples/` — сценарии planner/executor/critic
-- [ ] Публикация на GitHub
-- [ ] Публикация на SSRN как академический пре-принт
-
-## Лицензия
-
-Черновик. Авторы: Денис Власов и Клавдия Зерцалова.
+CC-BY 4.0
